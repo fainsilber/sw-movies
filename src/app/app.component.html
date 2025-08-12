@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <input
+    type="search"
+    class="search"
+    placeholder="Search by film title…"
+    [value]="query()"
+    (input)="query.set(($any($event.target)).value)"
+  />
+
+  <div *ngIf="loading()">Loading…</div>
+  <div *ngIf="error()">{{ error() }}</div>
+
+  <div class="grid" *ngIf="!loading() && !error()">
+    <div class="card" *ngFor="let f of filtered()">
+      <h2 class="film-title">{{ f.title }}</h2>
+      <div class="meta">
+        <div><strong>Release:</strong> {{ f.release_date }}</div>
+        <div><strong>Director:</strong> {{ f.director }}</div>
+        <div><strong>Producer:</strong> {{ f.producer }}</div>
+      </div>
+
+      <p class="crawl">{{ f.opening_crawl }}</p>
+
+      <button class="btn" (click)="toggleCharacters(f)">
+        {{ expanded() === f.title ? 'Hide' : 'Show' }} Characters
+      </button>
+
+      <div class="drawer" *ngIf="expanded() === f.title">
+        <div *ngIf="!peopleByFilm.get(f.title)">Loading characters…</div>
+        <div class="char" *ngFor="let p of peopleByFilm.get(f.title) || []">
+          <div class="char-header">
+            <span class="char-name">{{ p.name }}</span>
+          </div>
+          <div class="char-grid">
+            <span><b>Height:</b> {{ p.height }}</span>
+            <span><b>Mass:</b> {{ p.mass }}</span>
+            <span><b>Hair:</b> {{ p.hair_color }}</span>
+            <span><b>Skin:</b> {{ p.skin_color }}</span>
+            <span><b>Eyes:</b> {{ p.eye_color }}</span>
+            <span><b>Birth year:</b> {{ p.birth_year }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
